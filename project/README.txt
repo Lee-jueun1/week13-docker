@@ -1,13 +1,77 @@
-웹서비스설계 한국어 분반 · 13주차 Docker 실습
+# Week 13 – Docker 실습
 
-1. Docker Desktop 또는 Docker Engine을 실행합니다. Linux 컨테이너를 사용합니다.
-2. 압축을 해제한 이 폴더에서 터미널을 엽니다.
-   Dockerfile과 index.html이 현재 폴더에 있어야 합니다.
-3. Week13_Docker_Lab_KO.html 안내를 0번 준비부터 7번 정리까지 순서대로 진행합니다.
+## 1. 프로젝트 개요
 
-시작 파일: index.html, Dockerfile, .dockerignore
-Dockerfile은 확장자가 없는 파일입니다. Dockerfile.txt로 바꾸지 마세요.
-HTML의 변경은 실습 6에서 수행합니다. 시작할 때는 v1 상태를 유지합니다.
-첫 이미지 다운로드에는 인터넷이 필요합니다.
+웹서비스설계 13주차 Docker 실습 과제입니다. Nginx 기반 정적 웹 서비스를 구축하고 이미지와 컨테이너의 관계, 포트 매핑, 파일 시스템 격리, 컨테이너 생명주기 및 이미지 버전 관리를 실습하였습니다.
 
-이 자료는 실습 자료입니다. 제출 마감: 2026년 12월 6일(일) 23:59 (한국시간). GitHub 저장소 URL과 실습 보고서 PDF를 제출합니다.
+## 2. 개발 환경
+
+- OS: Windows
+- Docker Desktop: 4.101.0
+- Docker Engine: 29.10.1
+- Base Image: nginx:1.28-alpine
+- Shell: PowerShell
+
+## 3. 프로젝트 구성
+
+- Dockerfile: Docker 이미지 빌드 설정
+- .dockerignore: 빌드 컨텍스트 제외 설정
+- index.html: 정적 웹페이지
+- README.md: 프로젝트 설명 및 실행 방법
+
+## 4. 실행 방법
+
+이미지 빌드:
+
+```bash
+docker build -t wsd13ko:v2 .
+```
+
+컨테이너 실행:
+
+```bash
+docker run -d --name wsd13ko-v2 -p 127.0.0.1:18383:80 wsd13ko:v2
+```
+
+브라우저 접속:
+
+http://127.0.0.1:18383
+
+실행 상태 및 로그 확인:
+
+```bash
+docker ps
+docker logs wsd13ko-v2
+docker port wsd13ko-v2
+```
+
+## 5. 버전 변경 이력
+
+| 버전 | 변경 사항 |
+|---|---|
+| v1 | 초기 정적 웹페이지 구현 및 이미지 빌드 |
+| v2 | index.html의 릴리스 문구를 v1에서 v2로 변경하고 새로운 이미지 빌드 |
+
+기존 v1 컨테이너는 로컬 HTML 파일을 수정하거나 v2 이미지를 빌드해도 영향을 받지 않는 것을 확인하였습니다.
+
+현재 저장소의 index.html은 최종 v2 버전입니다.
+
+## 6. 실습 결과
+
+- Docker 이미지 빌드 및 컨테이너 실행
+- HTTP 요청 로그 및 포트 매핑 확인
+- 컨테이너 중지 및 시작
+- 동일 이미지 기반 컨테이너 간 파일 시스템 격리 확인
+- 재시작과 삭제 후 재생성의 차이 확인
+- v1 및 v2 이미지 비교
+- 실습 자원 정리
+
+## 7. 자원 정리
+
+```bash
+docker stop wsd13ko-v2
+docker rm wsd13ko-v2
+docker image rm wsd13ko:v2
+```
+
+세부 실습 결과 및 증거 화면은 별도로 제출한 PDF 보고서에 첨부하였습니다.
